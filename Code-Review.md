@@ -25,3 +25,20 @@ public:
   torch::nn::Linear output{nullptr};
 };
 ```
+
+```c++
+torch::Tensor Net::forward(torch::Tensor x)
+{
+  x = c1->forward(x);                       // 6@28x28
+  x = torch::max_pool2d(x, {2, 2}, {2, 2}); // 6@14x14
+  x = c3->forward(x);                       // 16@10x10
+  x = torch::max_pool2d(x, {2, 2}, {2, 2}); // 16@10x10
+  x = c5->forward(x);                       // 120@1x1
+  x = x.view({x.size(0), -1});
+  x = f6->forward(x);     // 120->84
+  x = output->forward(x); // 84->10
+  x = torch::log_softmax(x, /*dim=*/1);
+
+  return x;
+}
+```
