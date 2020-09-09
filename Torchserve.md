@@ -1,4 +1,4 @@
-https://github.com/pytorch/serve#torchserve-architecture
+![](https://user-images.githubusercontent.com/880376/83180095-c44cc600-a0d7-11ea-97c1-23abb4cdbe4d.jpg)
 
 ### Terminology:
 * **Frontend**: The request/response handling component of TorchServe. This portion of the serving component handles both request/response coming from clients and manages the lifecycles of the models.
