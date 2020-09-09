@@ -1,9 +1,45 @@
+
+## Pytorch Eager Mode vs Script Mode
+
 [[img/torchscript.png]]
+
+TorchScript a representation of a PyTorch model that can be understood, compiled and serialized by the TorchScript compiler.
+
 1. TorchScript code can be invoked in its own interpreter, which is basically a restricted Python interpreter. This interpreter does not acquire the Global Interpreter Lock, and so many requests can be processed on the same instance simultaneously.
 2. This format allows us to save the whole model to disk and load it into another environment, such as in a server written in a language other than Python
 3. TorchScript gives us a representation in which we can do compiler optimizations on the code to provide more efficient execution
 4. TorchScript allows us to interface with many backend/device runtimes that require a broader view of the program than individual operators.
 
+## PYTORCH C++ API
+These pages provide documentation for the public portions of the PyTorch C++ API. This API can roughly be divided into five parts:
+
+* ATen: The foundational tensor and mathematical operation library on which all else is built;
+
+* Autograd: Augments ATen with automatic differentiation;
+
+* **C++ Frontend(Libtorch)**: High level constructs for training and evaluation of machine learning models;
+
+* TorchScript: An interface to the TorchScript JIT compiler and interpreter;
+
+* C++ Extensions: A means of extending the Python API with custom C++ and CUDA routines.
+
+## What is Libtorch?
+
+The TorchScript C++ API is used to interact with pytorch generated models and the TorchScript execution engine, including:
+
+* Loading serialized TorchScript models saved from Python
+* Doing simple model modifications if needed (e.g. pulling out submodules)
+* Constructing the input and doing preprocessing using C++ Tensor API
+
+PyTorch's C++ frontend(Libtorch) was designed with the idea that the Python frontend is great, and should be used when possible; but in some settings, **performance and portability** requirements make the use of the Python interpreter infeasible. For example, **Python is a poor choice for low latency, high performance or multithreaded environments**, such as video games or production servers. The goal of the C++ frontend is to address these use cases, while not sacrificing the user experience of the Python frontend.
+
+As such, the C++ frontend has been written with a few philosophical goals in mind:
+
+* Closely model the Python frontend in its design, naming, conventions and functionality. 
+
+* Prioritize flexibility and user-friendliness over micro-optimization.
+
+**Python is not necessarily slower than C++! The Python frontend calls into C++ for almost anything computationally expensive.**
 
 
 ```c++
@@ -67,3 +103,7 @@ Reference
 Torchscript:
 * https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html
 * https://pytorch.org/tutorials/advanced/cpp_export.html
+
+Application:
+
+* https://github.com/utilForever/RosettaStone
