@@ -1,4 +1,10 @@
 [[img/torchscript.png]]
+1. TorchScript code can be invoked in its own interpreter, which is basically a restricted Python interpreter. This interpreter does not acquire the Global Interpreter Lock, and so many requests can be processed on the same instance simultaneously.
+2. This format allows us to save the whole model to disk and load it into another environment, such as in a server written in a language other than Python
+3. TorchScript gives us a representation in which we can do compiler optimizations on the code to provide more efficient execution
+4. TorchScript allows us to interface with many backend/device runtimes that require a broader view of the program than individual operators.
+
+
 
 ```c++
 struct Net: torch::nn::Module {
@@ -30,15 +36,25 @@ public:
 torch::Tensor Net::forward(torch::Tensor x)
 {
   x = c1->forward(x);                       // 6@28x28
+  x = torch::relu(x);
   x = torch::max_pool2d(x, {2, 2}, {2, 2}); // 6@14x14
   x = c3->forward(x);                       // 16@10x10
+  x = torch::relu(x);
   x = torch::max_pool2d(x, {2, 2}, {2, 2}); // 16@10x10
   x = c5->forward(x);                       // 120@1x1
+  x = torch::relu(x);
   x = x.view({x.size(0), -1});
   x = f6->forward(x);     // 120->84
+  x = torch::relu(x);
   x = output->forward(x); // 84->10
   x = torch::log_softmax(x, /*dim=*/1);
 
   return x;
 }
 ```
+
+Reference
+
+Torchscript:
+* https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html
+* https://pytorch.org/tutorials/advanced/cpp_export.html
