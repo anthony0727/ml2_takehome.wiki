@@ -98,12 +98,18 @@ torch::Tensor Net::forward(torch::Tensor x)
 * **Plugins**: These are custom endpoints or authz/authn or batching algorithms that can be dropped into TorchServe at startup time.
 * **Model Store**: This is a directory in which all the loadable models exist.
 
-Reference
+## Reference
 
-Torchscript:
+Skeleton Code:
+* https://github.com/pytorch/examples/tree/b9f3b2ebb9464959bdbf0c3ac77124a704954828/cpp/dcgan
+* https://github.com/pytorch/examples/tree/b9f3b2ebb9464959bdbf0c3ac77124a704954828/cpp/mnist
+
+Pytorch & Torchscript & Libtorch:
 * https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html
 * https://pytorch.org/tutorials/advanced/cpp_export.html
+* https://pytorch.org/tutorials/advanced/cpp_frontend.html
 
 Application:
 
 * https://github.com/utilForever/RosettaStone
+
