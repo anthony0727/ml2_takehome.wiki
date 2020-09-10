@@ -26,12 +26,6 @@ C++ API can roughly be divided into five parts:
 
 ## What is Libtorch?
 
-The TorchScript C++ API is used to interact with pytorch generated models and the TorchScript execution engine, including:
-
-* Loading serialized TorchScript models saved from Python
-* Doing **simple model modifications** if needed (e.g. pulling out submodules)
-* Constructing the input and doing **preprocessing** using C++ Tensor API(예를 들어 custom operation 구현)
-
 PyTorch's C++ frontend(Libtorch) was designed with the idea that the Python frontend is great, and should be used when possible; but in some settings, **performance and portability** requirements make the use of the Python interpreter infeasible. For example, **Python is a poor choice for low latency, high performance or multithreaded environments**, such as video games or production servers. The goal of the C++ frontend is to address these use cases, while not sacrificing the user experience of the Python frontend.
 
 As such, the C++ frontend has been written with a few philosophical goals in mind:
