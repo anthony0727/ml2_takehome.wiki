@@ -121,10 +121,6 @@ Libtorch:
 * https://pytorch.org/cppdocs/api/program_listing_file_torch_csrc_api_include_torch_nn_modules_conv.h.html?highlight=torch_module
 * https://pytorch.org/tutorials/advanced/cpp_frontend.html
 
-Skeleton Code:
-* https://github.com/pytorch/examples/tree/b9f3b2ebb9464959bdbf0c3ac77124a704954828/cpp/dcgan
-* https://github.com/pytorch/examples/tree/b9f3b2ebb9464959bdbf0c3ac77124a704954828/cpp/mnist
-
 Pytorch & Torchscript & Libtorch:
 * https://pytorch.org/tutorials/beginner/Intro_to_TorchScript_tutorial.html
 * https://pytorch.org/tutorials/advanced/cpp_export.html
